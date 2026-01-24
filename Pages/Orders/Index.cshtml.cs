@@ -24,8 +24,9 @@ namespace GalGabrielStefanProiect.Pages.Orders
         public async Task OnGetAsync()
         {
             Order = await _context.Order
-                .Include(o => o.Game)
-                .Include(o => o.User).ToListAsync();
+         .Include(o => o.User)
+         .Include(o => o.Game) 
+         .ToListAsync();
         }
     }
 }
