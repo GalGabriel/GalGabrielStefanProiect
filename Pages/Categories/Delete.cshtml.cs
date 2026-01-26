@@ -49,6 +49,16 @@ namespace GalGabrielStefanProiect.Pages.Categories
                 return NotFound();
             }
 
+            bool hasGames = await _context.Game.AnyAsync(g => g.CategoryID == id);
+
+            if (hasGames)
+            {
+                ModelState.AddModelError(string.Empty, "You can’t delete this category while it has active games!");
+
+                Category = await _context.Category.FindAsync(id);
+                return Page();
+            }
+
             var category = await _context.Category.FindAsync(id);
             if (category != null)
             {

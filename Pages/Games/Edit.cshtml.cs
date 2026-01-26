@@ -36,8 +36,8 @@ namespace GalGabrielStefanProiect.Pages.Games
                 return NotFound();
             }
             Game = game;
-           ViewData["CategoryID"] = new SelectList(_context.Category, "ID", "ID");
-           ViewData["StudioID"] = new SelectList(_context.Studio, "ID", "ID");
+           ViewData["CategoryID"] = new SelectList(_context.Category, "ID", "Name");
+           ViewData["StudioID"] = new SelectList(_context.Studio, "ID", "StudioName");
             return Page();
         }
 

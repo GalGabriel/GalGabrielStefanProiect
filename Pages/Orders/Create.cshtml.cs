@@ -21,7 +21,7 @@ namespace GalGabrielStefanProiect.Pages.Orders
 
         public IActionResult OnGet()
         {
-        ViewData["GameID"] = new SelectList(_context.Game, "ID", "ID");
+        ViewData["GameID"] = new SelectList(_context.Game, "ID", "Name");
         ViewData["UserID"] = new SelectList(_context.User, "ID", "FullName");
             return Page();
         }
@@ -32,15 +32,20 @@ namespace GalGabrielStefanProiect.Pages.Orders
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
+            ModelState.Remove("Order.OrderDate");
+
             if (!ModelState.IsValid)
             {
                 return Page();
             }
 
+            Order.OrderDate = DateTime.Now;
+
             _context.Order.Add(Order);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");
+
         }
     }
 }
